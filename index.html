@@ -399,6 +399,206 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
 .trip-total { border-top: 1px solid var(--line); padding-top: 9px; margin-top: 8px; color: var(--accent); }
 .trip-total b { font-size: 1.03rem; }
 
+
+/* SARGOSHT START SCREEN POLISH v1
+   Visual-only enhancement: no game logic, data, storage, or form behavior changes. */
+#screen-start {
+  position: relative;
+  isolation: isolate;
+}
+#screen-start::before,
+#screen-start::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+#screen-start::before {
+  width: min(76vw, 680px);
+  height: min(76vw, 680px);
+  top: -260px;
+  left: -250px;
+  background: radial-gradient(circle, rgba(45,212,191,.105) 0%, rgba(45,212,191,.035) 42%, transparent 72%);
+}
+#screen-start::after {
+  width: min(68vw, 580px);
+  height: min(68vw, 580px);
+  top: 420px;
+  right: -330px;
+  background: radial-gradient(circle, rgba(245,158,11,.075) 0%, rgba(245,158,11,.025) 45%, transparent 72%);
+}
+#screen-start .start-hero {
+  position: relative;
+  padding-top: clamp(34px, 7vh, 76px);
+}
+#screen-start .brand-title {
+  color: #f1f5ff;
+  text-shadow: 0 8px 34px rgba(45,212,191,.10);
+}
+#screen-start .brand-title::after {
+  width: 86px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), #7dd3c7 48%, var(--amber));
+  box-shadow: 0 0 18px rgba(45,212,191,.18);
+}
+#screen-start .brand-sub {
+  max-width: 680px;
+  line-height: 2;
+}
+#screen-start .brand-note {
+  max-width: 600px;
+  line-height: 1.9;
+}
+#screen-start .start-grid {
+  gap: clamp(14px, 2.2vw, 24px);
+  margin-top: clamp(24px, 4vh, 38px);
+}
+#screen-start .card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(91,112,158,.30);
+  background:
+    linear-gradient(145deg, rgba(27,39,66,.96), rgba(17,26,46,.98) 72%);
+  box-shadow: 0 18px 48px rgba(2,6,18,.30), inset 0 1px 0 rgba(255,255,255,.025);
+  transition: border-color .28s ease, box-shadow .28s ease, transform .28s ease;
+}
+#screen-start .card::before {
+  content: "";
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(45,212,191,.42), rgba(245,158,11,.30), transparent);
+  opacity: .7;
+  pointer-events: none;
+}
+#screen-start .card h2 {
+  letter-spacing: -.2px;
+}
+#screen-start .field {
+  transition: transform .22s ease;
+}
+#screen-start .field label {
+  transition: color .2s ease;
+}
+#screen-start .field select,
+#screen-start .field input {
+  min-height: 48px;
+  border-color: rgba(91,112,158,.32);
+  background-color: rgba(28,39,67,.82);
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+#screen-start .field select:hover,
+#screen-start .field input:hover {
+  border-color: rgba(45,212,191,.55);
+  background-color: #202c4b;
+}
+#screen-start .field:focus-within label {
+  color: var(--accent);
+}
+#screen-start .field select:focus-visible,
+#screen-start .field input:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(45,212,191,.12);
+}
+#screen-start .hint {
+  line-height: 1.85;
+}
+#screen-start .btn-primary,
+#screen-start .btn-secondary,
+#screen-start .btn-ghost {
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease, border-color .22s ease, background-color .22s ease;
+}
+#screen-start .btn-primary {
+  box-shadow: 0 8px 22px rgba(45,212,191,.12);
+}
+#screen-start .btn-primary:hover {
+  box-shadow: 0 12px 28px rgba(45,212,191,.20);
+  transform: translateY(-2px);
+}
+#screen-start .btn-secondary:hover,
+#screen-start .btn-ghost:hover {
+  border-color: rgba(45,212,191,.55);
+  transform: translateY(-2px);
+}
+#screen-start .btn-primary:active,
+#screen-start .btn-secondary:active,
+#screen-start .btn-ghost:active {
+  transform: translateY(0) scale(.99);
+}
+#screen-start .past-mini-item {
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+#screen-start .past-mini-item:hover {
+  border-color: rgba(45,212,191,.42);
+  transform: translateX(-2px);
+}
+#screen-start .coverage-note {
+  line-height: 1.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #screen-start.active .start-hero {
+    animation: sargoshStartRise .72s cubic-bezier(.2,.72,.24,1) both;
+  }
+  #screen-start.active .settings-card {
+    animation: sargoshCardRise .72s .12s cubic-bezier(.2,.72,.24,1) both;
+  }
+  #screen-start.active .side-card {
+    animation: sargoshCardRise .72s .22s cubic-bezier(.2,.72,.24,1) both;
+  }
+  #screen-start.active .seo-intro {
+    animation: sargoshCardRise .72s .3s cubic-bezier(.2,.72,.24,1) both;
+  }
+}
+@keyframes sargoshStartRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes sargoshCardRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  #screen-start .start-hero {
+    padding-top: clamp(28px, 5vh, 48px);
+    padding-bottom: 18px;
+  }
+  #screen-start .brand-sub {
+    font-size: .98rem;
+    padding-inline: 3px;
+  }
+  #screen-start .start-grid {
+    margin-top: 16px;
+  }
+  #screen-start .card {
+    border-radius: 18px;
+    padding: clamp(16px, 4vw, 21px);
+  }
+  #screen-start .field select,
+  #screen-start .field input {
+    min-height: 50px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #screen-start.active .start-hero,
+  #screen-start.active .settings-card,
+  #screen-start.active .side-card,
+  #screen-start.active .seo-intro {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #screen-start .card,
+  #screen-start .field,
+  #screen-start .field select,
+  #screen-start .field input,
+  #screen-start button,
+  #screen-start .past-mini-item {
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
