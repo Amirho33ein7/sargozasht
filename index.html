@@ -99,8 +99,9 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
 
 /* ---------------- صفحه‌ها ---------------- */
 .screen { display: none; min-height: 100vh; padding: 20px clamp(14px, 4vw, 48px) 60px; }
-.screen.active { display: block; animation: fadein .35s ease; }
-@keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Screen transitions fade only: do not translate page content during initial load. */
+.screen.active { display: block; animation: fadein .24s ease both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---------------- شروع ---------------- */
 .start-hero { text-align: center; padding: clamp(30px, 7vh, 70px) 0 26px; }
@@ -630,28 +631,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
 #screen-start .btn-ghost:active {
   transform: translateY(0) scale(.99);
 }
-@media (prefers-reduced-motion: no-preference) {
-  #screen-start.active .start-hero {
-    animation: sargoshStartRise .62s cubic-bezier(.2,.72,.24,1) both;
-  }
-  #screen-start.active .settings-card {
-    animation: sargoshCardRise .66s .10s cubic-bezier(.2,.72,.24,1) both;
-  }
-  #screen-start.active .side-card {
-    animation: sargoshCardRise .66s .18s cubic-bezier(.2,.72,.24,1) both;
-  }
-  #screen-start.active .seo-intro {
-    animation: sargoshCardRise .66s .24s cubic-bezier(.2,.72,.24,1) both;
-  }
-}
-@keyframes sargoshStartRise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes sargoshCardRise {
-  from { opacity: 0; transform: translateY(17px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+/* The whole screen now uses one opacity-only transition; avoid nested transforms. */
 @media (max-width: 860px) {
   #screen-start .start-grid {
     grid-template-columns: minmax(0, 1fr);
