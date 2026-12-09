@@ -79,6 +79,23 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
+
+/* Prevent RTL horizontal overflow from shifting the initial viewport on mobile. */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+@supports (overflow-x: clip) {
+  html, body { overflow-x: clip; }
+}
+body { min-width: 0; }
+.screen {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
 body {
   font-family: var(--font);
   background: radial-gradient(1200px 600px at 85% -10%, #16223f 0%, var(--bg) 55%) fixed;
@@ -406,6 +423,10 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
 #screen-start {
   position: relative;
   isolation: isolate;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
   background:
     radial-gradient(ellipse 42rem 30rem at 88% 0%, rgba(45,212,191,.075), transparent 70%),
     radial-gradient(ellipse 34rem 28rem at 4% 40%, rgba(245,158,11,.055), transparent 72%);
@@ -491,6 +512,8 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
   color: #8392b2;
 }
 #screen-start .start-grid {
+  width: 100%;
+  min-width: 0;
   max-width: 1050px;
   margin: clamp(22px, 4vh, 38px) auto 0;
   gap: clamp(14px, 2vw, 22px);
@@ -634,8 +657,16 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
 /* The whole screen now uses one opacity-only transition; avoid nested transforms. */
 @media (max-width: 860px) {
   #screen-start .start-grid {
+    width: 100%;
+    min-width: 0;
     grid-template-columns: minmax(0, 1fr);
     max-width: 620px;
+  }
+  #screen-start .start-grid > *,
+  #screen-start .field,
+  #screen-start .seo-intro {
+    min-width: 0;
+    max-width: 100%;
   }
 }
 @media (max-width: 600px) {
