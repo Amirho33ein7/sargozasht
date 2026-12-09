@@ -78,7 +78,16 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
+html {
+  min-height: 100%;
+  height: auto;
+  background-color: var(--bg);
+}
+body {
+  min-height: 100vh;
+  height: auto;
+  background-color: var(--bg);
+}
 
 /* Prevent RTL horizontal overflow from shifting the initial viewport on mobile. */
 html, body {
@@ -737,6 +746,39 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
   }
 }
 
+
+/* MOBILE LONG-PAGE BACKGROUND + SCROLL REVEAL
+   Keep the root canvas dark for the full document height.
+   Reveal individual start-screen sections as they enter the viewport. */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+body {
+  background-color: var(--bg);
+  background-attachment: scroll;
+}
+#screen-start {
+  background-color: var(--bg);
+}
+#screen-start .sg-scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity .42s ease, transform .42s cubic-bezier(.2,.72,.24,1);
+}
+#screen-start .sg-scroll-reveal.sg-scroll-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #screen-start .sg-scroll-reveal,
+  #screen-start .sg-scroll-reveal.sg-scroll-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 
 </style>
 </head>
@@ -6360,5 +6402,68 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
 </script>
 <script src="./life-scenarios.js?v=20261030-life-scenarios-4"></script>
 <script src="./life-features.js?v=20261030-portrait-stable"></script>
+<script>
+/* Scroll reveal for the start screen only. No game state or storage is touched. */
+(function () {
+  'use strict';
+
+  function installStartScreenReveal() {
+    var root = document.getElementById('screen-start');
+    if (!root || !('IntersectionObserver' in window)) return;
+
+    var selector = [
+      '.start-hero',
+      '.settings-card .field:not([hidden])',
+      '.settings-card > button',
+      '.side-card .past-mini',
+      '.side-card .side-actions > button',
+      '.side-card .coverage-note',
+      '.seo-intro > *'
+    ].join(',');
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('sg-scroll-visible');
+        observer.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -6% 0px'
+    });
+
+    function observeElement(element) {
+      if (!element || element.hasAttribute('hidden')) return;
+      if (element.classList.contains('sg-scroll-reveal')) return;
+      element.classList.add('sg-scroll-reveal');
+      observer.observe(element);
+    }
+
+    root.querySelectorAll(selector).forEach(observeElement);
+
+    /* Archive items are inserted asynchronously after IndexedDB is ready. */
+    var archive = root.querySelector('.past-mini');
+    if (archive && 'MutationObserver' in window) {
+      archive.querySelectorAll('.past-mini-item').forEach(observeElement);
+      var archiveObserver = new MutationObserver(function (records) {
+        records.forEach(function (record) {
+          record.addedNodes.forEach(function (node) {
+            if (node.nodeType !== 1) return;
+            if (node.matches && node.matches('.past-mini-item')) observeElement(node);
+            if (node.querySelectorAll) node.querySelectorAll('.past-mini-item').forEach(observeElement);
+          });
+        });
+      });
+      archiveObserver.observe(archive, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installStartScreenReveal, { once: true });
+  } else {
+    installStartScreenReveal();
+  }
+})();
+</script>
 </body>
 </html>
