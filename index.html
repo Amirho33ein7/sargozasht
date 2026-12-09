@@ -400,11 +400,14 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
 .trip-total b { font-size: 1.03rem; }
 
 
-/* SARGOSHT START SCREEN POLISH v1
-   Visual-only enhancement: no game logic, data, storage, or form behavior changes. */
+/* SARGOSHT START SCREEN POLISH v2
+   Start screen only. Keep the existing markup, copy, controls and game behavior intact. */
 #screen-start {
   position: relative;
   isolation: isolate;
+  background:
+    radial-gradient(ellipse 42rem 30rem at 88% 0%, rgba(45,212,191,.075), transparent 70%),
+    radial-gradient(ellipse 34rem 28rem at 4% 40%, rgba(245,158,11,.055), transparent 72%);
 }
 #screen-start::before,
 #screen-start::after {
@@ -413,171 +416,295 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
   z-index: -1;
   pointer-events: none;
   border-radius: 50%;
-  filter: blur(2px);
+  filter: blur(1px);
 }
 #screen-start::before {
-  width: min(76vw, 680px);
-  height: min(76vw, 680px);
-  top: -260px;
-  left: -250px;
-  background: radial-gradient(circle, rgba(45,212,191,.105) 0%, rgba(45,212,191,.035) 42%, transparent 72%);
+  width: min(74vw, 650px);
+  height: min(74vw, 650px);
+  top: -290px;
+  left: -300px;
+  background: radial-gradient(circle, rgba(45,212,191,.075), transparent 69%);
 }
 #screen-start::after {
-  width: min(68vw, 580px);
-  height: min(68vw, 580px);
-  top: 420px;
+  width: min(65vw, 560px);
+  height: min(65vw, 560px);
+  top: 560px;
   right: -330px;
-  background: radial-gradient(circle, rgba(245,158,11,.075) 0%, rgba(245,158,11,.025) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(245,158,11,.06), transparent 70%);
 }
 #screen-start .start-hero {
+  max-width: 820px;
+  margin-inline: auto;
   position: relative;
-  padding-top: clamp(34px, 7vh, 76px);
+  padding: clamp(38px, 7vh, 78px) 0 28px;
+}
+#screen-start .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(115,145,185,.20);
+  border-radius: 999px;
+  background: rgba(18,28,49,.56);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 8px 26px rgba(0,0,0,.12);
+  backdrop-filter: blur(8px);
+}
+#screen-start .brand-mark span {
+  box-shadow: 0 0 16px rgba(45,212,191,.20);
+}
+#screen-start .brand-mark span:nth-child(2) {
+  box-shadow: 0 0 16px rgba(245,158,11,.24);
 }
 #screen-start .brand-title {
-  color: #f1f5ff;
-  text-shadow: 0 8px 34px rgba(45,212,191,.10);
+  color: #f0f4ff;
+  text-shadow: 0 10px 34px rgba(45,212,191,.10);
+  letter-spacing: 0;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  #screen-start .brand-title {
+    background: linear-gradient(120deg, #f3f6ff 12%, #d7e8f1 58%, #8ce4d5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 #screen-start .brand-title::after {
-  width: 86px;
+  width: 92px;
   height: 4px;
-  background: linear-gradient(90deg, var(--accent), #7dd3c7 48%, var(--amber));
-  box-shadow: 0 0 18px rgba(45,212,191,.18);
+  margin-top: 15px;
+  background: linear-gradient(90deg, var(--accent), #8ad9c9 48%, var(--amber));
+  box-shadow: 0 0 20px rgba(45,212,191,.20);
 }
 #screen-start .brand-sub {
-  max-width: 680px;
+  max-width: 690px;
+  margin-top: 19px;
+  font-size: clamp(.98rem, 2.2vw, 1.12rem);
   line-height: 2;
+  color: #b2bfd7;
 }
 #screen-start .brand-note {
-  max-width: 600px;
+  max-width: 620px;
+  margin-top: 10px;
   line-height: 1.9;
+  color: #8392b2;
 }
 #screen-start .start-grid {
-  gap: clamp(14px, 2.2vw, 24px);
-  margin-top: clamp(24px, 4vh, 38px);
+  max-width: 1050px;
+  margin: clamp(22px, 4vh, 38px) auto 0;
+  gap: clamp(14px, 2vw, 22px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(270px, .85fr);
+  align-items: stretch;
 }
 #screen-start .card {
   position: relative;
-  overflow: hidden;
-  border-color: rgba(91,112,158,.30);
-  background:
-    linear-gradient(145deg, rgba(27,39,66,.96), rgba(17,26,46,.98) 72%);
-  box-shadow: 0 18px 48px rgba(2,6,18,.30), inset 0 1px 0 rgba(255,255,255,.025);
-  transition: border-color .28s ease, box-shadow .28s ease, transform .28s ease;
+  border: 1px solid rgba(99,123,169,.30);
+  border-radius: 20px;
+  padding: clamp(18px, 2.3vw, 24px);
+  background: linear-gradient(145deg, rgba(27,39,66,.96), rgba(17,26,46,.985) 72%);
+  box-shadow: 0 18px 48px rgba(2,6,18,.28), inset 0 1px 0 rgba(255,255,255,.035);
+  transition: border-color .24s ease, box-shadow .24s ease, transform .24s ease;
+  /* Keep overflow visible so keyboard focus rings are not clipped. */
 }
 #screen-start .card::before {
   content: "";
   position: absolute;
   inset: 0 12% auto;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(45,212,191,.42), rgba(245,158,11,.30), transparent);
-  opacity: .7;
+  background: linear-gradient(90deg, transparent, rgba(45,212,191,.48), rgba(245,158,11,.34), transparent);
   pointer-events: none;
 }
 #screen-start .card h2 {
-  letter-spacing: -.2px;
+  margin-bottom: 19px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(91,112,158,.22);
+  font-size: 1.13rem;
+  letter-spacing: -.15px;
+}
+#screen-start .settings-card h2 {
+  background: linear-gradient(90deg, transparent, rgba(45,212,191,.22), transparent) bottom / 100% 1px no-repeat;
 }
 #screen-start .field {
-  transition: transform .22s ease;
+  margin-bottom: 18px;
 }
 #screen-start .field label {
-  transition: color .2s ease;
+  margin-bottom: 8px;
+  color: #aab8d2;
+  font-weight: 600;
+  transition: color .18s ease;
 }
 #screen-start .field select,
 #screen-start .field input {
-  min-height: 48px;
-  border-color: rgba(91,112,158,.32);
-  background-color: rgba(28,39,67,.82);
-  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
-}
-#screen-start .field select:hover,
-#screen-start .field input:hover {
-  border-color: rgba(45,212,191,.55);
-  background-color: #202c4b;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid rgba(104,127,172,.31);
+  border-radius: 13px;
+  background-color: rgba(28,39,67,.88);
+  color: var(--text);
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
 #screen-start .field:focus-within label {
   color: var(--accent);
 }
 #screen-start .field select:focus-visible,
 #screen-start .field input:focus-visible {
+  outline: 2px solid rgba(45,212,191,.8);
+  outline-offset: 3px;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(45,212,191,.12);
+  box-shadow: 0 0 0 4px rgba(45,212,191,.10);
 }
 #screen-start .hint {
-  line-height: 1.85;
+  margin-top: 8px;
+  line-height: 1.9;
+  color: #8493b4;
 }
 #screen-start .btn-primary,
 #screen-start .btn-secondary,
 #screen-start .btn-ghost {
-  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease, border-color .22s ease, background-color .22s ease;
+  min-height: 48px;
+  border-radius: 12px;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease, border-color .2s ease;
 }
 #screen-start .btn-primary {
-  box-shadow: 0 8px 22px rgba(45,212,191,.12);
+  box-shadow: 0 8px 22px rgba(45,212,191,.13);
 }
-#screen-start .btn-primary:hover {
-  box-shadow: 0 12px 28px rgba(45,212,191,.20);
-  transform: translateY(-2px);
+#screen-start .btn-primary:focus-visible,
+#screen-start .btn-secondary:focus-visible,
+#screen-start .btn-ghost:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
-#screen-start .btn-secondary:hover,
-#screen-start .btn-ghost:hover {
-  border-color: rgba(45,212,191,.55);
-  transform: translateY(-2px);
+#screen-start .side-card .side-actions {
+  gap: 10px;
+}
+#screen-start .side-card .btn-ghost {
+  text-align: center;
+  line-height: 1.55;
+}
+#screen-start .past-mini {
+  gap: 9px;
+}
+#screen-start .past-mini-item {
+  padding: 10px 12px;
+  border-color: rgba(91,112,158,.26);
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+#screen-start .coverage-note {
+  line-height: 1.9;
+}
+#screen-start .seo-intro {
+  max-width: 1050px;
+  margin: 24px auto 12px;
+  border-color: rgba(99,123,169,.25);
+  background: linear-gradient(145deg, rgba(22,33,56,.82), rgba(15,24,42,.94));
+  line-height: 1.95;
+}
+#screen-start .seo-intro h2 {
+  margin-bottom: 12px;
+}
+#screen-start .seo-intro h3 {
+  margin-top: 17px;
+}
+@media (hover: hover) and (pointer: fine) {
+  #screen-start .card:hover {
+    border-color: rgba(45,212,191,.34);
+    box-shadow: 0 22px 54px rgba(2,6,18,.34), 0 0 0 1px rgba(45,212,191,.045);
+  }
+  #screen-start .btn-primary:hover {
+    box-shadow: 0 12px 30px rgba(45,212,191,.20);
+    transform: translateY(-2px);
+  }
+  #screen-start .btn-secondary:hover,
+  #screen-start .btn-ghost:hover {
+    border-color: rgba(45,212,191,.52);
+    transform: translateY(-2px);
+  }
+  #screen-start .past-mini-item:hover {
+    border-color: rgba(45,212,191,.42);
+    background-color: rgba(45,212,191,.045);
+    transform: translateX(-2px);
+  }
 }
 #screen-start .btn-primary:active,
 #screen-start .btn-secondary:active,
 #screen-start .btn-ghost:active {
   transform: translateY(0) scale(.99);
 }
-#screen-start .past-mini-item {
-  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
-}
-#screen-start .past-mini-item:hover {
-  border-color: rgba(45,212,191,.42);
-  transform: translateX(-2px);
-}
-#screen-start .coverage-note {
-  line-height: 1.85;
-}
 @media (prefers-reduced-motion: no-preference) {
   #screen-start.active .start-hero {
-    animation: sargoshStartRise .72s cubic-bezier(.2,.72,.24,1) both;
+    animation: sargoshStartRise .62s cubic-bezier(.2,.72,.24,1) both;
   }
   #screen-start.active .settings-card {
-    animation: sargoshCardRise .72s .12s cubic-bezier(.2,.72,.24,1) both;
+    animation: sargoshCardRise .66s .10s cubic-bezier(.2,.72,.24,1) both;
   }
   #screen-start.active .side-card {
-    animation: sargoshCardRise .72s .22s cubic-bezier(.2,.72,.24,1) both;
+    animation: sargoshCardRise .66s .18s cubic-bezier(.2,.72,.24,1) both;
   }
   #screen-start.active .seo-intro {
-    animation: sargoshCardRise .72s .3s cubic-bezier(.2,.72,.24,1) both;
+    animation: sargoshCardRise .66s .24s cubic-bezier(.2,.72,.24,1) both;
   }
 }
 @keyframes sargoshStartRise {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes sargoshCardRise {
-  from { opacity: 0; transform: translateY(22px); }
+  from { opacity: 0; transform: translateY(17px); }
   to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 860px) {
+  #screen-start .start-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 620px;
+  }
 }
 @media (max-width: 600px) {
   #screen-start .start-hero {
-    padding-top: clamp(28px, 5vh, 48px);
-    padding-bottom: 18px;
+    padding: 30px 2px 18px;
+  }
+  #screen-start .brand-mark {
+    margin-bottom: 15px;
+    padding: 9px 13px;
   }
   #screen-start .brand-sub {
-    font-size: .98rem;
+    margin-top: 15px;
     padding-inline: 3px;
+    font-size: .98rem;
+    line-height: 1.95;
+  }
+  #screen-start .brand-note {
+    padding-inline: 8px;
+    font-size: .78rem;
   }
   #screen-start .start-grid {
-    margin-top: 16px;
+    margin-top: 17px;
+    gap: 14px;
   }
   #screen-start .card {
     border-radius: 18px;
-    padding: clamp(16px, 4vw, 21px);
+    padding: 17px 15px;
+  }
+  #screen-start .card h2 {
+    margin-bottom: 16px;
+  }
+  #screen-start .field {
+    margin-bottom: 16px;
   }
   #screen-start .field select,
   #screen-start .field input {
     min-height: 50px;
+    font-size: .93rem;
+  }
+  #screen-start .side-card .side-actions {
+    gap: 9px;
+  }
+}
+@media (max-width: 360px) {
+  #screen-start .card {
+    padding-inline: 13px;
+  }
+  #screen-start .brand-title {
+    font-size: 2.35rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -598,6 +725,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
     transition: none !important;
   }
 }
+
 
 </style>
 </head>
@@ -5123,9 +5251,29 @@ button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focu
   };
 
   App.startNewLife = function () {
+    const era = $('opt-era').value;
+    let startYear = null;
+
+    /* min/max on a standalone input do not validate a JavaScript click handler.
+       Validate the user-entered year before saving settings or generating a life. */
+    if (era === 'past' || era === 'future') {
+      const yearInput = $(era === 'past' ? 'opt-past-year' : 'opt-future-year');
+      const minYear = Number(yearInput.min);
+      const maxYear = Number(yearInput.max);
+      const rawYear = yearInput.value.trim();
+      const enteredYear = Number(rawYear);
+
+      if (!rawYear || !Number.isInteger(enteredYear) || enteredYear < minYear || enteredYear > maxYear) {
+        App.toast('سال شروع باید یک عدد صحیح بین ' + U.numFmt(minYear) + ' و ' + U.numFmt(maxYear) + ' باشد.', true);
+        yearInput.focus();
+        return;
+      }
+      startYear = enteredYear;
+    }
+
     const settings = {
-      era: $('opt-era').value,
-      startYear: $('opt-era').value === 'past' ? parseInt($('opt-past-year').value, 10) : ($('opt-era').value === 'future' ? parseInt($('opt-future-year').value, 10) : null),
+      era: era,
+      startYear: startYear,
       sampling: $('opt-sampling').value,
       lifeLength: $('opt-life-length').value,
       baseYearMs: parseInt($('opt-speed').value, 10) || 10000,
